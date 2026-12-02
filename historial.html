@@ -1,0 +1,512 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Pedidos - RestaurantApp</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .historial {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .pedido-card {
+            background: white;
+            color: #333;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+
+            .pedido-card h3 {
+                margin: 0 0 15px;
+                font-size: 23px;
+            }
+
+            .pedido-card h4 {
+                margin: 20px 0 12px;
+            }
+
+            .pedido-card p {
+                margin: 12px 0;
+            }
+
+        .pedido-total {
+            font-weight: bold;
+            font-size: 22px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            margin-top: 20px;
+        }
+
+        .mensaje {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .estado {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .estado-pendiente {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .estado-preparando {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .estado-listo {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .estado-entregado {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+
+        .producto-historial {
+            background: #fafafa;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 15px;
+        }
+
+        .producto-nombre {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .producto-info {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .ingredientes-pedido {
+            background: #fff8f0;
+            border-left: 4px solid #e67e22;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-top: 12px;
+        }
+
+            .ingredientes-pedido h5 {
+                margin: 0 0 8px;
+                font-size: 15px;
+                color: #a64b00;
+            }
+
+            .ingredientes-pedido ul {
+                margin: 0;
+                padding-left: 22px;
+            }
+
+            .ingredientes-pedido li {
+                margin: 5px 0;
+                color: #444;
+            }
+
+        .sin-ingredientes {
+            color: #777;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🍕 RestaurantApp</h1>
+
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="index.html#menu">Menú</a>
+            <a href="pedido.html">Mi Pedido</a>
+            <a href="admin.html">Administración</a>
+        </nav>
+    </header>
+
+    <main class="historial">
+        <h2>Historial de Pedidos</h2>
+
+        <div id="listaPedidos">
+            <p class="mensaje">Cargando pedidos...</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>RestaurantApp © 2026</p>
+    </footer>
+
+    <script>
+                // @ts-nocheck
+
+                document.addEventListener("DOMContentLoaded", function () {
+                    cargarHistorial();
+                });
+
+                // FORMATO DE FECHA DE PUERTO RICO
+
+                function formatearFechaPuertoRico(fecha) {
+                    if (!fecha) {
+                        return "Fecha no disponible";
+                    }
+
+                    const fechaObjeto = new Date(fecha);
+
+                    if (isNaN(fechaObjeto.getTime())) {
+                        return "Fecha no disponible";
+                    }
+
+                    return new Intl.DateTimeFormat("es-PR", {
+                        timeZone: "America/Puerto_Rico",
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                        hour: "numeric",
+                        minute: "2-digit",
+                        hour12: true
+                    }).format(fechaObjeto);
+                }
+
+                // OBTENER FECHA ACTUAL DE PUERTO RICO
+
+                function obtenerFechaPuertoRico(fecha) {
+                    if (!fecha) {
+                        return null;
+                    }
+
+                    const fechaObjeto = new Date(fecha);
+
+                    if (isNaN(fechaObjeto.getTime())) {
+                        return null;
+                    }
+
+                    const partes = new Intl.DateTimeFormat("en-CA", {
+                        timeZone: "America/Puerto_Rico",
+                        year: "numeric",
+                        month: "2-digit",
+                        day: "2-digit"
+                    }).formatToParts(fechaObjeto);
+
+                    const obtener = function (tipo) {
+                        const parte = partes.find(function (p) {
+                            return p.type === tipo;
+                        });
+
+                        return parte ? parte.value : "";
+                    };
+
+                    return (
+                        obtener("year") + "-" +
+                        obtener("month") + "-" +
+                        obtener("day")
+                    );
+                }
+
+                // OBTENER INGREDIENTES
+
+                function obtenerIngredientes(datos) {
+                    if (!datos) {
+                        return [];
+                    }
+
+                    try {
+                        const ingredientes = typeof datos === "string"
+                            ? JSON.parse(datos)
+                            : datos;
+
+                        if (!Array.isArray(ingredientes)) {
+                            return [];
+                        }
+
+                        return ingredientes.map(function (item) {
+                            if (typeof item === "string") {
+                                return item;
+                            }
+
+                            return item.nombre ||
+                                item.name ||
+                                item.ingrediente ||
+                                "";
+
+                        }).filter(Boolean);
+
+                    } catch (error) {
+                        console.error("Error leyendo ingredientes:", error);
+                        return [];
+                    }
+                }
+
+                // CREAR ELEMENTOS HTML DE FORMA SEGURA
+
+                function crearElemento(etiqueta, clase, contenido) {
+                    const elemento = document.createElement(etiqueta);
+
+                    if (clase) {
+                        elemento.className = clase;
+                    }
+
+                    elemento.textContent = String(contenido);
+
+                    return elemento;
+                }
+
+                // CARGAR HISTORIAL
+
+                function cargarHistorial() {
+                    const contenedor = document.getElementById("listaPedidos");
+
+                    if (!contenedor) {
+                        console.error("No se encontró listaPedidos.");
+                        return;
+                    }
+
+                    try {
+                        const pedidos = JSON.parse(
+                            localStorage.getItem("historialPedidos") || "[]"
+                        );
+
+                        if (!Array.isArray(pedidos)) {
+                            throw new Error("El historial no es válido.");
+                        }
+
+                        const hoy = obtenerFechaPuertoRico(new Date());
+
+                        // MOSTRAR SOLAMENTE LOS PEDIDOS DE HOY
+
+                        const pedidosDelDia = pedidos.filter(function (pedido) {
+                            return obtenerFechaPuertoRico(pedido.fecha) === hoy;
+                        });
+
+                        // ORDENAR DEL MÁS RECIENTE AL MÁS ANTIGUO
+
+                        pedidosDelDia.sort(function (a, b) {
+                            return new Date(b.fecha).getTime() -
+                                new Date(a.fecha).getTime();
+                        });
+
+                        contenedor.replaceChildren();
+
+                        if (pedidosDelDia.length === 0) {
+                            contenedor.appendChild(
+                                crearElemento(
+                                    "p",
+                                    "mensaje",
+                                    "Todavía no hay pedidos registrados hoy."
+                                )
+                            );
+
+                            return;
+                        }
+
+                        // ASIGNAR NÚMEROS DIARIOS
+
+                        const ordenados = [...pedidosDelDia];
+
+                        ordenados.sort(function (a, b) {
+                            return new Date(a.fecha).getTime() -
+                                new Date(b.fecha).getTime();
+                        });
+
+                        const numeros = new Map();
+
+                        ordenados.forEach(function (pedido, indice) {
+                            numeros.set(String(pedido.id), indice + 1);
+                        });
+
+                        // MOSTRAR CADA PEDIDO
+
+                        pedidosDelDia.forEach(function (pedido) {
+                            const tarjeta = document.createElement("div");
+                            tarjeta.className = "pedido-card";
+
+                            // NÚMERO DEL PEDIDO
+
+                            const numero = numeros.get(String(pedido.id)) || 1;
+
+                            tarjeta.appendChild(
+                                crearElemento("h3", "", "Pedido #" + numero)
+                            );
+
+                            // ESTADO
+
+                            const estadoTexto = pedido.estado || "Pendiente";
+
+                            const claseEstado = estadoTexto
+                                .toLowerCase()
+                                .normalize("NFD")
+                                .replace(/[\u0300-\u036f]/g, "")
+                                .replace(/\s+/g, "-");
+
+                            tarjeta.appendChild(
+                                crearElemento(
+                                    "span",
+                                    "estado estado-" + claseEstado,
+                                    estadoTexto
+                                )
+                            );
+
+                            // FECHA
+
+                            tarjeta.appendChild(
+                                crearElemento(
+                                    "p",
+                                    "",
+                                    "Fecha: " + formatearFechaPuertoRico(pedido.fecha)
+                                )
+                            );
+
+                            // PRODUCTOS
+
+                            tarjeta.appendChild(
+                                crearElemento("h4", "", "Productos:")
+                            );
+
+                            const productos = Array.isArray(pedido.productos)
+                                ? pedido.productos
+                                : [];
+
+                            productos.forEach(function (detalle) {
+                                const producto = document.createElement("div");
+                                producto.className = "producto-historial";
+
+                                const nombre = detalle.nombre ||
+                                    detalle.nombreProducto ||
+                                    "Producto";
+
+                                producto.appendChild(
+                                    crearElemento(
+                                        "div",
+                                        "producto-nombre",
+                                        nombre
+                                    )
+                                );
+
+                                const cantidad = Number(detalle.cantidad) || 1;
+
+                                const precio = Number(
+                                    detalle.precio !== undefined
+                                        ? detalle.precio
+                                        : detalle.precioUnitario
+                                ) || 0;
+
+                                producto.appendChild(
+                                    crearElemento(
+                                        "div",
+                                        "producto-info",
+                                        "Cantidad: " + cantidad +
+                                        " | Precio por unidad: $" + precio.toFixed(2)
+                                    )
+                                );
+
+                                // INGREDIENTES
+
+                                const ingredientes = obtenerIngredientes(
+                                    detalle.ingredientes
+                                );
+
+                                if (ingredientes.length > 0) {
+                                    const bloque = document.createElement("div");
+                                    bloque.className = "ingredientes-pedido";
+
+                                    bloque.appendChild(
+                                        crearElemento(
+                                            "h5",
+                                            "",
+                                            "🧀 Ingredientes seleccionados"
+                                        )
+                                    );
+
+                                    const lista = document.createElement("ul");
+
+                                    ingredientes.forEach(function (ingrediente) {
+                                        lista.appendChild(
+                                            crearElemento("li", "", ingrediente)
+                                        );
+                                    });
+
+                                    bloque.appendChild(lista);
+                                    producto.appendChild(bloque);
+
+                                } else {
+                                    producto.appendChild(
+                                        crearElemento(
+                                            "p",
+                                            "sin-ingredientes",
+                                            "Sin ingredientes adicionales."
+                                        )
+                                    );
+                                }
+
+                                tarjeta.appendChild(producto);
+                            });
+
+                            // SUBTOTAL
+
+                            tarjeta.appendChild(
+                                crearElemento(
+                                    "p",
+                                    "",
+                                    "Subtotal: $" +
+                                    (Number(pedido.subtotal) || 0).toFixed(2)
+                                )
+                            );
+
+                            // PROPINA
+
+                            tarjeta.appendChild(
+                                crearElemento(
+                                    "p",
+                                    "",
+                                    "Propina: $" +
+                                    (Number(pedido.propina) || 0).toFixed(2)
+                                )
+                            );
+
+                            // TOTAL
+
+                            tarjeta.appendChild(
+                                crearElemento(
+                                    "p",
+                                    "pedido-total",
+                                    "Total: $" +
+                                    (Number(pedido.total) || 0).toFixed(2)
+                                )
+                            );
+
+                            contenedor.appendChild(tarjeta);
+                        });
+
+                    } catch (error) {
+                        console.error("Error al cargar historial:", error);
+
+                        contenedor.replaceChildren(
+                            crearElemento(
+                                "p",
+                                "mensaje",
+                                "Error al cargar el historial de pedidos."
+                            )
+                        );
+                    }
+                }
+    </script>
+
+</body>
+</html>

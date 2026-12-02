@@ -1,0 +1,325 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administración - RestaurantApp</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* =====================================
+           ESTRUCTURA GENERAL
+        ===================================== */
+
+        html {
+            min-height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .admin-container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+            flex: 1;
+        }
+
+        /* =====================================
+           ENCABEZADO DE ADMINISTRACIÓN
+        ===================================== */
+
+        .admin-superior {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+            .admin-superior h2 {
+                color: #741b1b;
+                margin-bottom: 8px;
+            }
+
+            .admin-superior p {
+                color: #666;
+            }
+
+        .admin-botones {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* =====================================
+           BOTONES
+        ===================================== */
+
+        .admin-boton {
+            padding: 12px 20px;
+            background: #741b1b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+            .admin-boton:hover {
+                background: #501111;
+                transform: translateY(-1px);
+            }
+
+        .admin-boton-salir {
+            background: #555;
+        }
+
+            .admin-boton-salir:hover {
+                background: #333;
+            }
+
+        /* =====================================
+           TARJETAS DE PEDIDOS
+        ===================================== */
+
+        .admin-card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 14px;
+            border: 1px solid #e5e5e5;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+            .admin-card h3 {
+                color: #741b1b;
+                margin-top: 0;
+            }
+
+        .admin-producto {
+            background: #fafafa;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 12px 0;
+        }
+
+        .admin-producto-nombre {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        /* =====================================
+           INGREDIENTES
+        ===================================== */
+
+        .admin-ingredientes {
+            background: #fff8f0;
+            border-left: 4px solid #e67e22;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-top: 12px;
+        }
+
+            .admin-ingredientes h5 {
+                margin: 0 0 8px;
+                color: #a64b00;
+            }
+
+            .admin-ingredientes ul {
+                margin: 0;
+                padding-left: 22px;
+            }
+
+        /* =====================================
+           ESTADOS DE PEDIDOS
+        ===================================== */
+
+        .admin-estado {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        .estado-pendiente {
+            background: #fff1cc;
+            color: #946200;
+        }
+
+        .estado-preparando {
+            background: #dcecff;
+            color: #1557a0;
+        }
+
+        .estado-listo {
+            background: #dff5e5;
+            color: #18733a;
+        }
+
+        .estado-entregado {
+            background: #e9e1fa;
+            color: #6035a0;
+        }
+
+        /* =====================================
+           TOTALES Y CONTROLES
+        ===================================== */
+
+        .admin-total {
+            color: #168044;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .admin-controles {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+            .admin-controles select {
+                padding: 11px;
+                border: 1px solid #ccc;
+                border-radius: 8px;
+                font-size: 15px;
+            }
+
+        .admin-mensaje {
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        /* =====================================
+           MENSAJE SIN PEDIDOS
+        ===================================== */
+
+        .admin-vacio {
+            background: white;
+            border-radius: 14px;
+            padding: 45px 20px;
+            margin-top: 25px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+            .admin-vacio h3 {
+                color: #741b1b;
+            }
+
+            .admin-vacio p {
+                color: #777;
+            }
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        footer {
+            margin-top: auto;
+            width: 100%;
+        }
+
+        /* =====================================
+           DISEÑO RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 600px) {
+
+            .admin-container {
+                width: 94%;
+                margin: 25px auto;
+            }
+
+            .admin-card {
+                padding: 18px;
+            }
+
+            .admin-controles {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+                .admin-controles select,
+                .admin-controles button {
+                    width: 100%;
+                }
+
+            .admin-botones {
+                width: 100%;
+            }
+
+                .admin-botones button {
+                    flex: 1;
+                }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🍕 RestaurantApp</h1>
+
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="pedido.html">Mi Pedido</a>
+            <a href="historial.html">Historial</a>
+        </nav>
+    </header>
+
+    <main class="admin-container">
+
+        <div class="admin-superior">
+
+            <div>
+                <h2>Panel de Administración</h2>
+                <p>Gestiona los pedidos y actualiza sus estados.</p>
+            </div>
+
+            <div class="admin-botones">
+
+                <button type="button"
+                        class="admin-boton"
+                        id="btnActualizarPedidos">
+                    Actualizar pedidos
+                </button>
+
+                <button type="button"
+                        class="admin-boton admin-boton-salir"
+                        id="btnCerrarSesion">
+                    Cerrar sesión
+                </button>
+
+            </div>
+
+        </div>
+
+        <div id="listaPedidos">
+            Cargando pedidos...
+        </div>
+
+    </main>
+
+    <footer>
+        <p>RestaurantApp © 2026</p>
+    </footer>
+
+    <!-- JavaScript externo -->
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

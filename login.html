@@ -1,0 +1,291 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Acceso de Administrador - RestaurantApp</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #f8f6f3;
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
+        header {
+            background: #741b1b;
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+        }
+
+            header h1 {
+                margin: 0;
+                font-size: 25px;
+            }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+            nav a {
+                color: white;
+                text-decoration: none;
+                font-weight: bold;
+                transition: 0.2s;
+            }
+
+                nav a:hover {
+                    color: #ffd7a3;
+                }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.09);
+            border: 1px solid #eee;
+        }
+
+        .login-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 20px;
+            background: #f9eaea;
+            color: #741b1b;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+        }
+
+        .login-card h2 {
+            text-align: center;
+            color: #741b1b;
+            margin: 0 0 10px;
+            font-size: 26px;
+        }
+
+        .login-descripcion {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .form-grupo {
+            margin-bottom: 20px;
+        }
+
+            .form-grupo label {
+                display: block;
+                font-weight: bold;
+                margin-bottom: 8px;
+                color: #444;
+                font-size: 14px;
+            }
+
+            .form-grupo input {
+                width: 100%;
+                padding: 14px;
+                border: 1px solid #ddd;
+                border-radius: 9px;
+                font-size: 15px;
+                outline: none;
+                transition: 0.2s;
+            }
+
+                .form-grupo input:focus {
+                    border-color: #741b1b;
+                    box-shadow: 0 0 0 3px rgba(116,27,27,0.10);
+                }
+
+        .login-boton {
+            width: 100%;
+            padding: 15px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 9px;
+            background: #741b1b;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+            .login-boton:hover {
+                background: #501111;
+                transform: translateY(-1px);
+            }
+
+        .mensaje-error {
+            color: #c62828;
+            background: #ffebee;
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+            .mensaje-error:empty {
+                display: none;
+            }
+
+        .login-volver {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #741b1b;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+            .login-volver:hover {
+                text-decoration: underline;
+            }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #fff;
+            color: #777;
+            font-size: 13px;
+            border-top: 1px solid #eee;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 18px;
+            }
+
+            .login-card {
+                padding: 30px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🍕 RestaurantApp</h1>
+
+        <nav>
+            <a href="index.html#menu">Menú</a>
+            <a href="pedido.html">Mi Pedido</a>
+            <a href="historial.html">Historial</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <div class="login-container">
+
+            <section class="login-card">
+
+                <div class="login-icon">
+                    🔐
+                </div>
+
+                <h2>Acceso de Administrador</h2>
+
+                <p class="login-descripcion">
+                    Bienvenido al panel de administración.
+                    Inicia sesión para gestionar los pedidos
+                    de RestaurantApp.
+                </p>
+
+                <form id="formLogin">
+
+                    <div class="form-grupo">
+                        <label for="usuario">Usuario</label>
+
+                        <input type="text"
+                               id="usuario"
+                               name="usuario"
+                               placeholder="Ingresa tu usuario"
+                               autocomplete="username"
+                               required>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="contrasena">Contraseña</label>
+
+                        <input type="password"
+                               id="contrasena"
+                               name="contrasena"
+                               placeholder="Ingresa tu contraseña"
+                               autocomplete="current-password"
+                               required>
+                    </div>
+
+                    <button type="submit" class="login-boton">
+                        Iniciar sesión
+                    </button>
+
+                    <p id="mensajeError" class="mensaje-error"></p>
+
+                </form>
+
+                <a href="index.html" class="login-volver">
+                    ← Volver al inicio
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>RestaurantApp © 2026 | Sistema de pedidos</p>
+    </footer>
+
+    <script src="js/login.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,422 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pedido confirmado | RestaurantApp</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            color: #292929;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #212121;
+            color: white;
+            padding: 22px 7%;
+        }
+
+            header h1 {
+                font-size: 30px;
+            }
+
+            header span {
+                color: #ffcc33;
+            }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 20px;
+            background: linear-gradient(rgba(30,20,15,.65), rgba(30,20,15,.65)), url("https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1600") center/cover;
+        }
+
+        .tarjeta {
+            width: 100%;
+            max-width: 650px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,.25);
+        }
+
+        .icono {
+            width: 85px;
+            height: 85px;
+            background: #e5f7eb;
+            color: #198754;
+            border-radius: 50%;
+            font-size: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .tarjeta h2 {
+            color: #198754;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .mensaje {
+            font-size: 17px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .detalles {
+            background: #f5f6f7;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+            .detalles h3 {
+                margin-bottom: 20px;
+                font-size: 20px;
+                text-align: center;
+            }
+
+        .numero {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .producto {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            border: 1px solid #e5e5e5;
+        }
+
+        .producto-nombre {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .producto-info {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .ingredientes {
+            background: #fff8f0;
+            border-left: 4px solid #e67e22;
+            padding: 12px;
+            border-radius: 7px;
+            margin-top: 10px;
+        }
+
+            .ingredientes h4 {
+                color: #a64b00;
+                margin-bottom: 8px;
+            }
+
+            .ingredientes ul {
+                padding-left: 20px;
+            }
+
+            .ingredientes li {
+                margin: 5px 0;
+                color: #444;
+            }
+
+        .total-contenedor {
+            text-align: center;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+
+        .total {
+            font-size: 38px;
+            font-weight: bold;
+            color: #198754;
+            margin-top: 15px;
+        }
+
+        .boton {
+            display: block;
+            background: #a92828;
+            color: white;
+            padding: 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 17px;
+            transition: .2s;
+        }
+
+            .boton:hover {
+                background: #821d1d;
+            }
+
+        .error {
+            text-align: center;
+            color: #a92828;
+            padding: 15px;
+        }
+
+        footer {
+            background: #212121;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        @media(max-width: 600px) {
+            .tarjeta {
+                padding: 25px 20px;
+            }
+
+                .tarjeta h2 {
+                    font-size: 25px;
+                }
+
+            .total {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🍕 Restaurant<span>App</span></h1>
+    </header>
+
+    <main>
+
+        <section class="tarjeta">
+
+            <div class="icono">✓</div>
+
+            <h2>¡Pedido confirmado!</h2>
+
+            <p class="mensaje">
+                Tu pedido ha sido recibido correctamente.<br>
+                ¡Gracias por elegir RestaurantApp!
+            </p>
+
+            <div class="detalles">
+
+                <h3>📋 Detalles de tu pedido</h3>
+
+                <p class="numero">
+                    Número de pedido: <span id="pedidoId">---</span>
+                </p>
+
+                <div id="productosPedido">
+                    <p style="text-align:center">Cargando productos...</p>
+                </div>
+
+                <div class="total-contenedor">
+
+                    <p><b>Total de tu pedido</b></p>
+
+                    <div class="total">
+                        $<span id="totalPedido">0.00</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <a href="index.html" class="boton">
+                ← Volver al menú
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        RestaurantApp © 2026
+    </footer>
+
+    <script>
+                // @ts-nocheck
+
+                document.addEventListener("DOMContentLoaded", function () {
+                    cargarPedido();
+                });
+
+                // CARGAR PEDIDO CONFIRMADO
+
+                function cargarPedido() {
+
+                    const contenedor = document.getElementById("productosPedido");
+                    const numeroPedido = document.getElementById("pedidoId");
+                    const totalPedido = document.getElementById("totalPedido");
+
+                    if (!contenedor || !numeroPedido || !totalPedido) {
+                        console.error("No se encontraron los elementos de la confirmación.");
+                        return;
+                    }
+
+                    const guardado = localStorage.getItem("pedidoConfirmado");
+
+                    if (!guardado) {
+                        mostrarError("No se encontró la información del pedido.");
+                        return;
+                    }
+
+                    try {
+
+                        const pedido = JSON.parse(guardado);
+
+                        numeroPedido.textContent =
+                            "#" + (pedido.numeroDiario || pedido.id || "---");
+
+                        totalPedido.textContent =
+                            (Number(pedido.total) || 0).toFixed(2);
+
+                        contenedor.replaceChildren();
+
+                        if (!Array.isArray(pedido.productos) ||
+                            pedido.productos.length === 0) {
+
+                            mostrarError("Este pedido no tiene productos.");
+                            return;
+                        }
+
+                        pedido.productos.forEach(function (producto) {
+
+                            const tarjeta = document.createElement("div");
+                            tarjeta.className = "producto";
+
+                            // NOMBRE
+
+                            const nombre = document.createElement("div");
+                            nombre.className = "producto-nombre";
+
+                            nombre.textContent =
+                                producto.nombre || producto.nombreProducto || "Producto";
+
+                            // INFORMACIÓN
+
+                            const info = document.createElement("div");
+                            info.className = "producto-info";
+
+                            const cantidad = Number(producto.cantidad) || 1;
+
+                            const precio = Number(
+                                producto.precio !== undefined
+                                    ? producto.precio
+                                    : producto.precioUnitario
+                            ) || 0;
+
+                            info.textContent =
+                                "Cantidad: " + cantidad +
+                                " | Precio por unidad: $" +
+                                precio.toFixed(2);
+
+                            tarjeta.append(nombre, info);
+
+                            // INGREDIENTES
+
+                            let ingredientes = producto.ingredientes || [];
+
+                            if (typeof ingredientes === "string") {
+                                try {
+                                    ingredientes = JSON.parse(ingredientes);
+                                } catch (error) {
+                                    ingredientes = [];
+                                }
+                            }
+
+                            if (Array.isArray(ingredientes) &&
+                                ingredientes.length > 0) {
+
+                                const bloque = document.createElement("div");
+                                bloque.className = "ingredientes";
+
+                                const titulo = document.createElement("h4");
+                                titulo.textContent =
+                                    "🧀 Ingredientes seleccionados";
+
+                                const lista = document.createElement("ul");
+
+                                ingredientes.forEach(function (ingrediente) {
+
+                                    const elemento = document.createElement("li");
+
+                                    if (typeof ingrediente === "string") {
+                                        elemento.textContent = ingrediente;
+                                    } else {
+                                        elemento.textContent =
+                                            ingrediente.nombre ||
+                                            ingrediente.name ||
+                                            ingrediente.ingrediente ||
+                                            "";
+                                    }
+
+                                    lista.appendChild(elemento);
+                                });
+
+                                bloque.append(titulo, lista);
+                                tarjeta.appendChild(bloque);
+                            }
+
+                            contenedor.appendChild(tarjeta);
+                        });
+
+                    } catch (error) {
+
+                        console.error("Error al cargar el pedido:", error);
+
+                        mostrarError(
+                            "No se pudo cargar la información del pedido."
+                        );
+                    }
+                }
+
+                // MOSTRAR MENSAJE DE ERROR
+
+                function mostrarError(mensaje) {
+
+                    const contenedor = document.getElementById("productosPedido");
+
+                    if (!contenedor) {
+                        return;
+                    }
+
+                    contenedor.replaceChildren();
+
+                    const error = document.createElement("p");
+                    error.className = "error";
+                    error.textContent = mensaje;
+
+                    contenedor.appendChild(error);
+                }
+
+    </script>
+
+</body>
+</html>

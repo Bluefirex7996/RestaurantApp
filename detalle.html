@@ -1,0 +1,116 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Personalizar producto - RestaurantApp</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+
+    <style>
+        .acciones-detalle {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .detalle-volver {
+            display: block;
+            text-align: center;
+            margin-top: 10px;
+            color: #741b1b;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+            .detalle-volver:hover {
+                text-decoration: underline;
+            }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🍕 RestaurantApp</h1>
+
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="index.html#menu">Menú</a>
+            <a href="pedido.html">Mi Pedido</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="menu pagina-detalle">
+
+            <h2 class="titulo-detalle">Personaliza tu producto</h2>
+
+            <div class="producto detalle-personalizado">
+
+                <img id="imagenProducto" src="" alt="Producto">
+
+                <h3 id="nombreProducto">Producto</h3>
+
+                <p id="descripcionProducto"></p>
+
+                <h3>Selecciona tus ingredientes</h3>
+
+                <p>
+                    Puedes quitar ingredientes o añadir otros
+                    según tus preferencias.
+                </p>
+
+                <div id="ingredientesProducto">
+                    Cargando ingredientes...
+                </div>
+
+                <div class="resumen-precio">
+
+                    <h3>Resumen del precio</h3>
+
+                    <p id="precioBase">
+                        Precio base: $0.00
+                    </p>
+
+                    <p id="precioExtras">
+                        Ingredientes adicionales: $0.00
+                    </p>
+
+                    <h3 id="precioUnitario">
+                        Precio por unidad: $0.00
+                    </h3>
+
+                    <h2 id="totalDetalle">
+                        Total: $0.00
+                    </h2>
+
+                </div>
+
+                <div class="acciones-detalle">
+
+                    <button type="button" id="btnAgregarDetalle">
+                        Agregar al pedido
+                    </button>
+
+                    <a href="index.html" class="detalle-volver">
+                        ← Volver al menú
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

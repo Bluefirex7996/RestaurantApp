@@ -1,0 +1,980 @@
+﻿
+/* =====================================
+   ESTILO GENERAL
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f8f6f3;
+    color: #333;
+}
+
+
+/* =====================================
+   ENCABEZADO Y NAVEGACIÓN
+===================================== */
+
+header {
+    background-color: #741b1b;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+}
+
+    header h1 {
+        margin: 0;
+        font-size: 27px;
+    }
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 14px;
+        transition: color 0.2s;
+    }
+
+        nav a:hover {
+            color: #ffd6a5;
+        }
+
+
+/* =====================================
+   SECCIÓN PRINCIPAL
+===================================== */
+
+.hero {
+    min-height: 390px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 65px 20px;
+    color: white;
+    background: linear-gradient(rgba(50, 12, 12, 0.82), rgba(50, 12, 12, 0.82)), url("https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1600") center/cover no-repeat;
+}
+
+.hero-contenido {
+    max-width: 750px;
+}
+
+.hero-etiqueta,
+.subtitulo {
+    display: inline-block;
+    color: #b34b36;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hero-etiqueta {
+    color: #ffd6a5;
+}
+
+.hero h2 {
+    font-size: 46px;
+    margin: 10px 0;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+    color: #f4e9e3;
+}
+
+
+/* =====================================
+   BOTONES GENERALES
+===================================== */
+
+.boton {
+    display: inline-block;
+    background-color: #a52a2a;
+    color: white;
+    padding: 15px 28px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background 0.2s, transform 0.2s;
+}
+
+    .boton:hover {
+        background-color: #7a1717;
+        transform: translateY(-2px);
+    }
+
+
+/* =====================================
+   MENÚ DE PRODUCTOS
+===================================== */
+
+.menu {
+    padding: 65px 5%;
+    text-align: center;
+}
+
+.menu-encabezado {
+    margin-bottom: 35px;
+}
+
+    .menu-encabezado h2 {
+        color: #741b1b;
+        font-size: 34px;
+        margin: 5px 0 10px;
+    }
+
+    .menu-encabezado p {
+        color: #777;
+        font-size: 16px;
+    }
+
+.productos {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 25px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.producto {
+    background-color: white;
+    padding: 18px;
+    width: 255px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+    .producto:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 9px 22px rgba(0,0,0,0.14);
+    }
+
+    .producto img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .producto h3 {
+        color: #741b1b;
+        font-size: 20px;
+        margin: 15px 0 8px;
+    }
+
+    .producto p {
+        line-height: 1.5;
+        color: #666;
+    }
+
+    .producto button {
+        background-color: #8b2020;
+        color: white;
+        border: none;
+        margin: 7px 3px;
+        padding: 11px 13px;
+        border-radius: 7px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.2s;
+    }
+
+        .producto button:hover {
+            background-color: #5f1111;
+        }
+
+
+/* =====================================
+   CARRITO - MI PEDIDO
+===================================== */
+
+.pedido-container {
+    width: 90%;
+    max-width: 750px;
+    margin: 45px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.pedido-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+    .pedido-titulo h2 {
+        margin: 0;
+        color: #8b2020;
+        font-size: 28px;
+    }
+
+.pedido-icono {
+    font-size: 28px;
+}
+
+#listaPedido {
+    min-height: 100px;
+    padding: 15px 0;
+}
+
+    #listaPedido:empty::before {
+        content: "🛒 Tu carrito está vacío. Agrega productos del menú para comenzar.";
+        display: block;
+        padding: 25px 10px;
+        color: #777;
+        text-align: center;
+        background: #f8f9fa;
+        border-radius: 10px;
+    }
+
+    #listaPedido .pedido-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        padding: 15px;
+        margin-bottom: 12px;
+        background: #f8f9fa;
+        border: 1px solid #e5e5e5;
+        border-radius: 10px;
+        text-align: left;
+    }
+
+.pedido-item p {
+    margin: 8px 0;
+    font-size: 14px;
+    color: #666;
+}
+
+
+/* =====================================
+   BOTÓN ELIMINAR PRODUCTO
+===================================== */
+
+#listaPedido .btn-eliminar-producto {
+    display: inline-block;
+    visibility: visible;
+    opacity: 1;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    padding: 10px 15px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+    #listaPedido .btn-eliminar-producto:hover {
+        background-color: #b02a37;
+    }
+
+
+/* =====================================
+   TOTAL DEL PEDIDO
+===================================== */
+
+.pedido-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding: 20px 0;
+    border-top: 1px solid #eee;
+}
+
+    .pedido-total span {
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+#total {
+    margin: 0;
+    color: #198754;
+    font-size: 27px;
+}
+
+
+/* =====================================
+   BOTÓN CONFIRMAR PEDIDO
+===================================== */
+
+#btnConfirmar {
+    width: 100%;
+    padding: 16px;
+    margin-top: 20px;
+    background-color: #741b1b;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+    #btnConfirmar:hover {
+        background-color: #600000;
+        transform: translateY(-2px);
+    }
+
+    #btnConfirmar:disabled {
+        background-color: #999;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+
+/* =====================================
+   PERSONALIZACIÓN DE PRODUCTOS
+===================================== */
+
+.detalle-personalizado {
+    width: 90%;
+    max-width: 520px;
+    margin: 30px auto;
+    padding: 24px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.10);
+    text-align: center;
+}
+
+    .detalle-personalizado img {
+        display: block;
+        width: 100%;
+        max-width: 320px;
+        height: 210px;
+        object-fit: cover;
+        margin: 0 auto 20px;
+        border-radius: 14px;
+    }
+
+    .detalle-personalizado h3 {
+        margin: 15px 0;
+    }
+
+#nombreProducto {
+    font-size: 28px;
+    color: #292929;
+}
+
+#descripcionProducto {
+    color: #777;
+    font-size: 16px;
+}
+
+
+/* =====================================
+   INGREDIENTES PERSONALIZABLES
+===================================== */
+
+#ingredientesProducto {
+    width: 100%;
+    max-width: 400px;
+    margin: 20px auto;
+    text-align: left;
+}
+
+    #ingredientesProducto h4 {
+        font-size: 18px;
+        color: #292929;
+        margin: 25px 0 12px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #eee;
+    }
+
+.opcion-ingrediente {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 14px;
+    margin-bottom: 8px;
+    background: #f7f5f1;
+    border: 1px solid #e8e3da;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+    .opcion-ingrediente:hover {
+        background: #fff0e9;
+        border-color: #c94a36;
+    }
+
+    .opcion-ingrediente input {
+        width: 19px;
+        height: 19px;
+        accent-color: #b83227;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .opcion-ingrediente span {
+        font-size: 15px;
+        color: #333;
+    }
+
+
+/* =====================================
+   BOTÓN DE AGREGAR PERSONALIZADO
+===================================== */
+
+.detalle-personalizado button {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 20px auto 0;
+    padding: 15px;
+    background: #b83227;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+    .detalle-personalizado button:hover {
+        background: #92271f;
+        transform: translateY(-2px);
+    }
+
+
+/* =====================================
+   RESUMEN DEL PRECIO
+===================================== */
+
+.resumen-precio {
+    background: #f5f5f5;
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 12px;
+    max-width: 400px;
+    text-align: center;
+}
+
+    .resumen-precio p {
+        margin: 10px 0;
+    }
+
+    .resumen-precio h2 {
+        color: #198754;
+        margin-top: 15px;
+    }
+
+
+/* =====================================
+   SECCIÓN DE PROPINA
+===================================== */
+
+.propina-container {
+    margin-top: 25px;
+    padding: 22px;
+    background: #faf8f6;
+    border: 1px solid #e8e0dc;
+    border-radius: 12px;
+}
+
+    .propina-container h3 {
+        margin-top: 0;
+        color: #741b1b;
+        font-size: 21px;
+    }
+
+    .propina-container p {
+        color: #666;
+        line-height: 1.5;
+    }
+
+.opciones-propina {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+    .opciones-propina button {
+        flex: 1 1 110px;
+        min-height: 45px;
+        padding: 12px 15px;
+        background: white;
+        color: #741b1b;
+        border: 1px solid #d5c9c4;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+        .opciones-propina button:hover {
+            background: #f5e7e2;
+            border-color: #741b1b;
+        }
+
+        .opciones-propina button.seleccionada {
+            background: #741b1b;
+            color: white;
+            border-color: #741b1b;
+        }
+
+.propina-personalizada {
+    margin-top: 20px;
+}
+
+    .propina-personalizada label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: bold;
+    }
+
+    .propina-personalizada input {
+        width: 100%;
+        max-width: 250px;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+
+
+/* =====================================
+   RESUMEN DEL PEDIDO
+===================================== */
+
+.pedido-resumen {
+    margin-top: 25px;
+    padding: 22px;
+    background: #f8f6f3;
+    border: 1px solid #eee;
+    border-radius: 12px;
+}
+
+.resumen-linea {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 12px 0;
+    font-size: 17px;
+}
+
+    .resumen-linea strong {
+        white-space: nowrap;
+    }
+
+.pedido-resumen .pedido-total {
+    border-top: 1px solid #ddd;
+    padding-top: 18px;
+    margin-top: 18px;
+    font-size: 21px;
+}
+
+.pedido-resumen #total {
+    color: #198754;
+    font-size: 25px;
+}
+
+
+/* =====================================
+   HISTORIAL DE PEDIDOS
+===================================== */
+
+.historial {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+    .historial h2 {
+        color: #741b1b;
+        margin-bottom: 25px;
+        font-size: 28px;
+    }
+
+.pedido-card {
+    background: white;
+    color: #333;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+    .pedido-card h3 {
+        margin: 0 0 15px;
+        font-size: 23px;
+        color: #741b1b;
+    }
+
+    .pedido-card h4 {
+        margin: 20px 0 12px;
+    }
+
+    .pedido-card p {
+        margin: 12px 0;
+    }
+
+.mensaje {
+    text-align: center;
+    margin: 25px 0;
+    color: #666;
+}
+
+
+/* =====================================
+   ESTADOS DE LOS PEDIDOS
+===================================== */
+
+.estado {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.estado-pendiente {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.estado-preparando {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.estado-listo {
+    background: #d4edda;
+    color: #155724;
+}
+
+.estado-entregado {
+    background: #e2e3e5;
+    color: #383d41;
+}
+
+
+/* =====================================
+   PRODUCTOS DEL HISTORIAL
+===================================== */
+
+.producto-historial {
+    background: #fafafa;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 15px;
+}
+
+.producto-nombre {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.producto-info {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =====================================
+   INGREDIENTES DEL HISTORIAL
+===================================== */
+
+.ingredientes-pedido {
+    background: #fff8f0;
+    border-left: 4px solid #e67e22;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+}
+
+    .ingredientes-pedido h5 {
+        margin: 0 0 8px;
+        font-size: 15px;
+        color: #a64b00;
+    }
+
+    .ingredientes-pedido ul {
+        margin: 0;
+        padding-left: 22px;
+    }
+
+    .ingredientes-pedido li {
+        margin: 5px 0;
+        color: #444;
+    }
+
+.sin-ingredientes {
+    color: #777;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+
+/* =====================================
+   RESUMEN DE PRECIOS DEL HISTORIAL
+===================================== */
+
+.resumen-historial {
+    background: #f8f6f3;
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+    .resumen-historial p {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin: 12px 0;
+        font-size: 16px;
+    }
+
+    .resumen-historial .pedido-total {
+        border-top: 1px solid #ddd;
+        padding-top: 15px;
+        margin-top: 15px;
+        color: #198754;
+        font-size: 23px;
+        font-weight: bold;
+    }
+
+        .resumen-historial .pedido-total span {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+
+/* =====================================
+   PIE DE PÁGINA
+===================================== */
+
+footer {
+    background-color: #271919;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+    footer h3 {
+        margin-top: 0;
+        font-size: 23px;
+    }
+
+    footer p {
+        color: #ddd;
+    }
+
+.copyright {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #493737;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   DISEÑO PARA CELULARES
+===================================== */
+
+@media (max-width: 700px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+        nav a {
+            font-size: 13px;
+        }
+
+    .hero {
+        min-height: 330px;
+        padding: 50px 20px;
+    }
+
+        .hero h2 {
+            font-size: 32px;
+        }
+
+        .hero p {
+            font-size: 16px;
+        }
+
+    .menu {
+        padding: 45px 15px;
+    }
+
+    .menu-encabezado h2 {
+        font-size: 28px;
+    }
+
+    .producto {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .pedido-container {
+        padding: 20px;
+        margin: 25px auto;
+    }
+
+    .pedido-titulo h2 {
+        font-size: 23px;
+    }
+
+    #listaPedido .pedido-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #listaPedido .btn-eliminar-producto {
+        width: 100%;
+    }
+
+    #total {
+        font-size: 23px;
+    }
+
+    .detalle-personalizado {
+        width: 94%;
+        padding: 18px;
+    }
+
+        .detalle-personalizado img {
+            height: 190px;
+        }
+
+    #nombreProducto {
+        font-size: 23px;
+    }
+
+    .opcion-ingrediente {
+        padding: 12px;
+    }
+
+    .opciones-propina button {
+        flex: 1 1 40%;
+    }
+
+    .pedido-resumen {
+        padding: 15px;
+    }
+
+    .resumen-linea {
+        font-size: 15px;
+    }
+
+    .pedido-resumen #total {
+        font-size: 22px;
+    }
+
+    .historial {
+        width: 94%;
+        padding: 12px;
+        margin: 25px auto;
+    }
+
+    .pedido-card {
+        padding: 18px;
+    }
+
+        .pedido-card h3 {
+            font-size: 21px;
+        }
+
+    .producto-historial {
+        padding: 13px;
+    }
+
+    .resumen-historial {
+        padding: 15px;
+    }
+
+        .resumen-historial .pedido-total,
+        .resumen-historial .pedido-total span {
+            font-size: 20px;
+        }
+}
+
+/* BOTÓN CONFIRMAR PEDIDO */
+#btnConfirmar {
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #000000;
+    border-radius: 8px;
+    padding: 14px 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+    /* EFECTO AL PASAR EL RATÓN */
+    #btnConfirmar:hover {
+        background-color: #333333;
+        color: #ffffff;
+    }
+/* BOTÓN VOLVER AL MENÚ EN DETALLE */
+
+.detalle-personalizado a {
+    display: inline-block;
+    margin: 15px auto 5px;
+    padding: 12px 25px;
+    background-color: #eeeeee;
+    color: #741b1b;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    border: 1px solid #741b1b;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+    .detalle-personalizado a:hover {
+        background-color: #741b1b;
+        color: white;
+        transform: translateY(-2px);
+    }

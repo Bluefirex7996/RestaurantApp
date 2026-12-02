@@ -1,0 +1,118 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi Pedido - RestaurantApp</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>🍕 RestaurantApp</h1>
+
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="index.html#menu">Menú</a>
+            <a href="historial.html">Historial</a>
+        </nav>
+    </header>
+
+    <main class="pedido-container">
+
+        <div class="pedido-titulo">
+            <h2>Mi Pedido</h2>
+            <span class="pedido-icono">🛒</span>
+        </div>
+
+        <div id="listaPedido"></div>
+
+        <section class="propina-container">
+
+            <h3>¿Deseas dejar propina?</h3>
+
+            <p>
+                Selecciona la cantidad que deseas añadir a tu pedido.
+            </p>
+
+            <div class="opciones-propina">
+
+                <button type="button" data-tip="0">
+                    Sin propina
+                </button>
+
+                <button type="button" data-tip="10">
+                    10%
+                </button>
+
+                <button type="button" data-tip="15">
+                    15%
+                </button>
+
+                <button type="button" data-tip="18">
+                    18%
+                </button>
+
+                <button type="button" data-tip="20">
+                    20%
+                </button>
+
+                <button type="button" data-tip="custom">
+                    Otra cantidad
+                </button>
+
+            </div>
+
+            <div id="propinaPersonalizadaContenedor"
+                 class="propina-personalizada"
+                 hidden>
+
+                <label for="propinaPersonalizada">
+                    Escribe la propina en dólares:
+                </label>
+
+                <input type="number"
+                       id="propinaPersonalizada"
+                       min="0"
+                       max="1000"
+                       step="0.01"
+                       placeholder="Ej. 3.00">
+
+            </div>
+
+        </section>
+
+        <section class="pedido-resumen">
+
+            <div class="resumen-linea">
+                <span>Subtotal:</span>
+                <strong id="subtotal">$0.00</strong>
+            </div>
+
+            <div class="resumen-linea">
+                <span>Propina:</span>
+                <strong id="propina">$0.00</strong>
+            </div>
+
+            <div class="resumen-linea pedido-total">
+                <span>Total:</span>
+                <strong id="total">$0.00</strong>
+            </div>
+
+        </section>
+
+        <button type="button"
+                id="btnConfirmar">
+            Confirmar pedido
+        </button>
+
+    </main>
+
+</body>
+</html>
